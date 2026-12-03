@@ -1,5 +1,6 @@
 import { createClient } from '@/supabase/server'
 import { redirect } from 'next/navigation'
+import LocaleSwitcher from '@/components/admin/LocaleSwitcher'
 
 type Props = {
   children: React.ReactNode
@@ -22,5 +23,10 @@ export default async function CreateLayout({ children, params }: Props) {
     if (store) redirect(`/${locale}/admin`)
   }
 
-  return <>{children}</>
+  return (
+    <>
+      <LocaleSwitcher locale={locale} variant="floating" />
+      {children}
+    </>
+  )
 }
